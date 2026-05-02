@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>European Trivia Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── WELCOME ─────────────────────────────────────────────── -->
+  <section id="screen-welcome" class="screen active">
+    <div class="welcome-bg">
+      <div class="stars"></div>
+      <div class="flag-stripe stripe-blue"></div>
+      <div class="flag-stripe stripe-gold"></div>
+    </div>
+    <div class="welcome-content card">
+      <div class="eu-emblem">★★★<br>★&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;★<br>★&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;★<br>★★★</div>
+      <h1>European<br><span class="accent">Trivia Challenge</span></h1>
+      <p class="tagline">Test your knowledge of Europe's<br>Geography · Culture · Fashion · Cuisine</p>
+      <button id="btn-start" class="btn btn-primary btn-large">Start the Journey →</button>
+    </div>
+  </section>
+
+  <!-- ── SETUP ───────────────────────────────────────────────── -->
+  <section id="screen-setup" class="screen">
+    <div class="screen-inner">
+      <header class="setup-header">
+        <h2>Configure Your Game</h2>
+        <p>Tailor the experience to your level</p>
+      </header>
+
+      <div class="setup-card card">
+
+        <!-- Difficulty -->
+        <div class="setup-section">
+          <label class="setup-label">Difficulty</label>
+          <p id="difficulty-display" class="difficulty-display">Level 3 – Traveller</p>
+          <div class="slider-wrap">
+            <span>1</span>
+            <input type="range" id="difficulty" min="1" max="5" value="3" class="slider" />
+            <span>5</span>
+          </div>
+          <p id="difficulty-desc" class="setup-hint"></p>
+        </div>
+
+        <!-- Rounds -->
+        <div class="setup-section">
+          <label class="setup-label">Number of Rounds</label>
+          <p class="setup-hint">10 questions per round</p>
+          <div class="round-selector">
+            <button class="round-btn" data-rounds="1">1</button>
+            <button class="round-btn" data-rounds="2">2</button>
+            <button class="round-btn selected" data-rounds="3">3</button>
+            <button class="round-btn" data-rounds="4">4</button>
+            <button class="round-btn" data-rounds="5">5</button>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="setup-section">
+          <label class="setup-label">Categories</label>
+          <p class="setup-hint">Select at least one</p>
+          <div class="category-grid">
+            <label class="cat-label geo">
+              <input type="checkbox" class="cat-checkbox" value="geography" checked />
+              <span class="cat-icon">🗺️</span>
+              <span>Geography</span>
+            </label>
+            <label class="cat-label cult">
+              <input type="checkbox" class="cat-checkbox" value="culture" checked />
+              <span class="cat-icon">🎭</span>
+              <span>Culture</span>
+            </label>
+            <label class="cat-label fash">
+              <input type="checkbox" class="cat-checkbox" value="fashion" checked />
+              <span class="cat-icon">👗</span>
+              <span>Fashion</span>
+            </label>
+            <label class="cat-label cuis">
+              <input type="checkbox" class="cat-checkbox" value="cuisine" checked />
+              <span class="cat-icon">🍽️</span>
+              <span>Cuisine</span>
+            </label>
+          </div>
+        </div>
+
+        <button id="btn-play" class="btn btn-primary btn-large">Begin! →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GAME ────────────────────────────────────────────────── -->
+  <section id="screen-game" class="screen">
+    <div class="game-header">
+      <div class="game-header-left">
+        <span id="round-label" class="round-label"></span>
+        <span id="q-counter" class="q-counter"></span>
+      </div>
+      <div class="game-header-center">
+        <span id="streak-display" class="streak-badge"></span>
+        <span id="multiplier-display" class="multiplier-badge"></span>
+      </div>
+      <div class="game-header-right">
+        <span class="score-label">Score</span>
+        <span id="score-display" class="score-value">0</span>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div id="progress-bar-fill" class="progress-bar-fill"></div>
+    </div>
+
+    <div class="game-body">
+      <div id="question-card" class="question-card card">
+        <div class="question-meta">
+          <span id="category-badge" class="category-badge"></span>
+          <div id="difficulty-pips" class="difficulty-pips"></div>
+        </div>
+        <p id="question-text" class="question-text"></p>
+        <div id="answers-container" class="answers-container"></div>
+      </div>
+
+      <div id="feedback-panel" class="feedback-panel">
+        <div class="feedback-header">
+          <span id="feedback-icon" class="feedback-icon"></span>
+          <div>
+            <strong id="feedback-verdict"></strong>
+            <span id="feedback-correct-answer" class="feedback-correct-answer"></span>
+          </div>
+          <span id="feedback-points" class="feedback-points"></span>
+        </div>
+        <p id="feedback-fact" class="feedback-fact"></p>
+      </div>
+
+      <button id="btn-next" class="btn btn-primary" style="display:none">Next Question →</button>
+    </div>
+  </section>
+
+  <!-- ── ROUND SUMMARY ───────────────────────────────────────── -->
+  <section id="screen-round-summary" class="screen">
+    <div class="screen-inner">
+      <div class="summary-card card">
+        <div class="summary-trophy">🏅</div>
+        <h2 id="rs-round-num">Round Complete!</h2>
+        <div class="summary-stat big">
+          <span id="rs-score">0</span>
+          <span class="stat-label">Round Points</span>
+        </div>
+        <div class="summary-row">
+          <div class="summary-stat">
+            <span id="rs-correct">–</span>
+            <span class="stat-label">Questions</span>
+          </div>
+          <div class="summary-stat">
+            <span id="rs-accuracy">–</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+          <div class="summary-stat">
+            <span id="rs-total-score">0</span>
+            <span class="stat-label">Total Score</span>
+          </div>
+        </div>
+        <button id="btn-next-round" class="btn btn-primary btn-large">Next Round →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL RESULTS ───────────────────────────────────────── -->
+  <section id="screen-results" class="screen">
+    <div class="screen-inner">
+      <div class="results-card card">
+        <div id="final-stars" class="final-stars"></div>
+        <h2 id="final-rating" class="final-rating"></h2>
+        <div class="final-score-wrap">
+          <span id="final-score" class="final-score">0</span>
+          <span class="stat-label">Total Points</span>
+        </div>
+        <div class="final-stats-row">
+          <div class="final-stat">
+            <span id="final-correct" class="final-stat-val"></span>
+            <span class="stat-label">Questions</span>
+          </div>
+          <div class="final-stat">
+            <span id="final-accuracy" class="final-stat-val"></span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+          <div class="final-stat">
+            <span id="final-streak" class="final-stat-val"></span>
+            <span class="stat-label">Best Streak</span>
+          </div>
+        </div>
+
+        <div class="round-history-section">
+          <h3>Round Breakdown</h3>
+          <div id="round-history" class="round-history"></div>
+        </div>
+
+        <div class="final-btns">
+          <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+          <button id="btn-change-settings" class="btn btn-secondary">Change Settings</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOAST ───────────────────────────────────────────────── -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
